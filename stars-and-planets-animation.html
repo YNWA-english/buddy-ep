@@ -43,15 +43,18 @@ button{font:600 1rem Mali,system-ui,sans-serif;min-height:44px;padding:4px 15px;
 button.go{background:#ffc247;border-color:#ffc247;color:#1c1640}
 #play{min-width:96px}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-@media(max-width:520px){button{padding:4px 10px;font-size:.92rem}#play{min-width:76px}#ctl{gap:6px}}
+.steps{background:#16234d;display:flex;gap:6px;align-items:center;padding:6px 12px;overflow-x:auto;flex:none;font-weight:600;font-size:.95rem}.steps a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:2px 13px;border:2px solid #7f95d6;border-radius:10px;color:#fff;text-decoration:none}.steps a[aria-current]{background:#ffc247;border-color:#ffc247;color:#1c1640}.steps .home{border-color:transparent;padding-left:2px;text-decoration:underline;text-underline-offset:3px}.steps a:focus-visible,.next:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.next{display:inline-flex;align-items:center;min-height:52px;padding:8px 34px;border-radius:12px;background:#ffc247;color:#1c1640;font-weight:600;font-size:1.3rem;text-decoration:none}
+@media(max-width:520px){.steps{font-size:.84rem;gap:4px;padding:5px 8px}.steps a{padding:2px 8px}button{padding:4px 10px;font-size:.92rem}#play{min-width:76px}#ctl{gap:6px}}
 @media(prefers-reduced-motion:reduce){#chips div{animation:none}}
 </style></head><body>
 <main id="film">
+<nav class="steps" aria-label="Lesson steps"><a class="home" href="./">Buddy EP</a><a href="stars-and-planets-summary.html">1. Summary</a><a href="stars-and-planets-animation.html" aria-current="page">2. Animation</a><a href="stars-and-planets-test.html">3. Test</a></nav>
 <div id="stage">
 <div id="chips"></div><div id="name"></div><div id="note" hidden>Not to scale</div>
 <button class="go" id="snd" hidden>Tap here to turn on the sound</button>
 <div class="over" id="start"><h1>Stars and Planets in the Sky</h1><p>Science 5 · Unit 5 · Lessons 1 and 2</p><button class="go" id="bgo">Start</button></div>
-<div class="over" id="end" hidden><h1>Well done!</h1><p>Choose a part below to watch it again.</p><button class="go" id="bagain">Watch again</button></div>
+<div class="over" id="end" hidden><h1>Well done!</h1><p>Choose a part below to watch it again.</p><a class="next" href="stars-and-planets-test.html">Take the test</a><button id="bagain">Watch again</button></div>
 </div>
 <div id="cap"><p id="line">Press Start, or choose a part: 1 to 9. Drag the picture to look around.</p></div>
 <div id="parts"></div>
@@ -397,12 +400,13 @@ $('snd').onclick=()=>{unlock();$('snd').hidden=true;if(mode==='none')mode='web';
 function ui(){$('play').textContent=S.on?'Pause':'Play';$('name').textContent=started?`Lesson ${S.p<2?1:2} · ${S.p+1}. ${PARTS[S.p]}`:'';[...$('parts').children].forEach((b,i)=>b.setAttribute('aria-current',started&&i===S.p))}
 $('parts').innerHTML=PARTS.map((n,i)=>`<button aria-label="Part ${i+1}: ${n}" title="${n}">${i+1}<i></i></button>`).join('');
 [...$('parts').children].forEach((b,i)=>b.onclick=()=>go(i));
-$('bgo').onclick=$('bagain').onclick=()=>go(0);
-$('play').onclick=()=>{if(!started||!$('end').hidden)return go(0);if(S.on)return pause();S.on=true;play();ui()};
+const fromLink=()=>{const m=/^#part-([1-9])$/.exec(location.hash);return m?m[1]-1:0};if(fromLink())$('bgo').textContent=`Start part ${fromLink()+1}: ${PARTS[fromLink()]}`;
+$('bgo').onclick=()=>go(fromLink());$('bagain').onclick=()=>go(0);addEventListener('hashchange',()=>{if(fromLink())go(fromLink())});
+$('play').onclick=()=>{if(!started)return go(fromLink());if(!$('end').hidden)return go(0);if(S.on)return pause();S.on=true;play();ui()};
 $('bsen').onclick=()=>{if(!started)return go(0);const j=lineAt(S.p,S.t),t=Math.max(0,ST[S.p][S.t-ST[S.p][j]>1.6?j:Math.max(0,j-1)]-.1);$('end').hidden=true;if(S.on)seek(t);else{seek(t);S.on=true;play();ui()}};
 $('speed').onclick=()=>{S.rate=S.rate===1?.8:1;au.defaultPlaybackRate=au.playbackRate=S.rate;if(mode==='web'&&S.on)web(S.t);$('speed').textContent='Speed: '+(S.rate===1?'normal':'slow')};
 $('voice').onclick=()=>{S.voice=!S.voice;au.muted=!S.voice;if(gain)gain.gain.value=S.voice?1:0;$('voice').textContent='Voice: '+(S.voice?'on':'off');$('voice').setAttribute('aria-pressed',S.voice)};
-let dr=null;stage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;dr=[e.clientX,e.clientY,S.yaw,S.pitch];stage.setPointerCapture(e.pointerId)});
+let dr=null;stage.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;dr=[e.clientX,e.clientY,S.yaw,S.pitch];stage.setPointerCapture(e.pointerId)});
 stage.addEventListener('pointermove',e=>{if(!dr)return;S.yaw=cl(dr[2]-(e.clientX-dr[0])*.005,-1,1);S.pitch=cl(dr[3]+(e.clientY-dr[1])*.004,-.5,.7)});
 for(const n of['pointerup','pointercancel'])stage.addEventListener(n,()=>dr=null);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.on)pause()});
