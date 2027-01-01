@@ -12,7 +12,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 body{background:var(--paper);color:var(--navy);font-family:var(--body);-webkit-text-size-adjust:100%}
-main{width:min(100%,calc((100dvh - 232px)*2));min-width:min(100%,560px);margin:0 auto;padding:10px 12px calc(12px + env(safe-area-inset-bottom))}
+main{width:min(100%,calc((100dvh - 290px)*2));min-width:min(100%,560px);margin:0 auto;padding:10px 12px calc(12px + env(safe-area-inset-bottom))}
 #frame{position:relative;border:4px solid var(--navy);border-radius:18px;overflow:hidden;background:#BFE3F8;line-height:0}
 #stage{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
 #stage text{font-family:var(--disp);font-weight:800;fill:var(--navy)}
@@ -36,15 +36,23 @@ button:focus-visible{outline:3px solid #1877D2;outline-offset:2px}
 .over p{margin:0;font-size:clamp(1rem,2.2vw,1.5rem)}
 .over button{font:800 clamp(1.2rem,2.8vw,1.9rem) var(--disp);background:var(--yellow);color:var(--navy);border:4px solid var(--navy);border-radius:16px;padding:8px 30px;min-height:52px;cursor:pointer}
 @media(max-width:520px){#ctl button{padding:0 11px;font-size:.92rem}#ctl #play{min-width:88px}}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px;font:600 .95rem/1.2 "Lexend",system-ui,sans-serif}
+.steps a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:2px solid #b9c6da;border-radius:10px;text-decoration:none;color:inherit;background:transparent}
+.steps a:focus-visible{outline:3px solid #1877D2;outline-offset:2px}
+.steps a[aria-current]{background:#FCE94F;border-color:#0B1B4D;color:#0B1B4D}
+.steps .home{border-color:transparent;padding-left:4px;text-decoration:underline;text-underline-offset:3px}
+.over .next{font:800 clamp(1.1rem,2.6vw,1.7rem) var(--disp);color:var(--navy);background:#fff;border:4px solid var(--navy);border-radius:16px;padding:8px 24px;min-height:52px;text-decoration:none;display:inline-flex;align-items:center}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 </style>
 </head>
 <body>
 <main>
+  <nav class="steps" aria-label="Lesson steps"><a class="home" href="./">Buddy EP</a><a href="precipitation-summary.html">1. Summary</a><a href="precipitation-animation.html" aria-current="page">2. Animation</a><a href="science-precipitation-test.html">3. Test</a></nav>
   <div id="frame">
     <svg id="stage" viewBox="0 0 1600 800" role="img" aria-label="Animation about precipitation. The narration is shown as text below."><defs><filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="13"/></filter><filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter><filter id="soft3" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter><radialGradient id="gas"><stop offset="0" stop-color="#7CCBF8" stop-opacity=".42"/><stop offset=".65" stop-color="#7CCBF8" stop-opacity=".34"/><stop offset="1" stop-color="#7CCBF8" stop-opacity=".1"/></radialGradient><linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2FBFF"/><stop offset=".55" stop-color="#C6EBFD"/><stop offset="1" stop-color="#E6F7FF"/></linearGradient><radialGradient id="cloudy"><stop offset=".7" stop-color="#E3EDF4"/><stop offset="1" stop-color="#F7FAFC"/></radialGradient><clipPath id="lensclip"><circle cx="1090" cy="385" r="296"/></clipPath>
     </defs><g id="root"></g><g id="chips"></g></svg>
     <div class="over" id="start"><h1>What falls from the clouds?</h1><p>A review of precipitation<br><small>Voice: elevenlabs.io</small></p><button id="go" type="button">Start</button></div>
-    <div class="over" id="end" hidden><h2>Great work!</h2><p>Can you explain how rain, snow, sleet and hail form?</p><button id="again" type="button">Watch again</button></div>
+    <div class="over" id="end" hidden><h2>Great work!</h2><p>Can you explain how rain, snow, sleet and hail form?</p><div class="row"><a class="next" href="science-precipitation-test.html">Take the test</a><button id="again" type="button">Watch again</button></div></div>
   </div>
   <div id="cap"><p></p></div>
   <p id="snd" role="status" hidden>No sound here. Please open this page in Safari or Chrome.</p>
