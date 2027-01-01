@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Science Test: Precipitation and the Water Cycle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Lexend:wght@400;500;600&display=swap">
+<style>
+:root{--paper:#f7f9fc;--ink:#1d2a44;--muted:#5a6781;--card:#fff;--line:#d5ddea;--sci:#1f7a45;--on:#fff;--pick:#e2eefb;--pickl:#2266c8;--ok:#1f7a45;--okbg:#e7f5ec;--bad:#b93a2c;--badbg:#fdecea;--display:"Baloo 2",system-ui,sans-serif;--body:"Lexend",system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){:root{--paper:#131a27;--ink:#e7ecf5;--muted:#a3afc6;--card:#1a2334;--line:#35425a;--sci:#5fd08e;--on:#10201a;--pick:#21395c;--pickl:#7fb0f5;--ok:#5fd08e;--okbg:#173325;--bad:#ff8a7a;--badbg:#3a1d1d;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.06rem/1.5 var(--body);-webkit-text-size-adjust:100%}
+main{max-width:760px;margin:0 auto;padding:20px 16px calc(40px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.8rem,6vw,2.7rem);font-weight:800}
+h2{font-size:1.45rem;margin:26px 0 8px}
+p{margin:8px 0}
+.mut{color:var(--muted)}
+button{font:600 1rem var(--body);color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;min-height:48px;padding:8px 18px;cursor:pointer}
+button.main{background:var(--sci);border-color:var(--sci);color:var(--on)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--pickl);outline-offset:2px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.top b{font-family:var(--display);font-size:1.2rem}
+.num{font-variant-numeric:tabular-nums}
+.prog{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:10px 0}
+.prog i{display:block;height:100%;background:var(--sci)}
+.dots{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:5px;margin:0 0 16px}
+.dots button{min-height:40px;padding:0;font-size:.9rem;font-weight:500;border-radius:8px}
+.dots .done{background:var(--pick);border-color:var(--pickl)}
+.dots .now{outline:3px solid var(--sci);outline-offset:1px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stem{font-size:1.25rem;font-weight:500;margin:4px 0 14px}
+.word{font-family:var(--display);font-size:1.7rem;font-weight:800}
+.gap{display:inline-block;min-width:5em;border-bottom:3px solid var(--sci);text-align:center;font-weight:600}
+.opts{display:grid;gap:8px;margin-bottom:12px}
+.opts.two{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.opts button{text-align:left;font-weight:400;display:flex;gap:10px;align-items:center}
+.opts button span{font-weight:600;color:var(--muted)}
+.opts [aria-pressed=true]{background:var(--pick);border-color:var(--pickl);font-weight:600}
+.lab{font-weight:500;margin:14px 0 8px}
+.cls{display:grid;grid-template-columns:minmax(70px,1fr) 1fr 1fr;gap:8px;align-items:center;margin-bottom:8px}
+.cls .opts{display:contents}
+.cls .opts button{justify-content:center}
+.cls .opts span{display:none}
+textarea{width:100%;min-height:150px;font:400 1.1rem/1.5 var(--body);color:inherit;background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:12px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:4px 0 8px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:var(--pick)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+.score{font-family:var(--display);font-size:3.2rem;font-weight:800;line-height:1}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+.rev.r1{background:var(--okbg)}.rev.r0{background:var(--badbg)}
+.rev p{margin:4px 0}.g{color:var(--ok);font-weight:600}.b{color:var(--bad);font-weight:600}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer}
+.chk input{width:24px;height:24px;flex:none;accent-color:var(--sci)}
+.ans{white-space:pre-wrap;border-left:4px solid var(--line);padding-left:10px;overflow-wrap:anywhere}
+</style>
+</head>
+<body><main id="app"></main>
+<script>
+"use strict";
+const Q=[{"n":1,"sec":"A","stem":"water vapor","parts":[{"opts":["Liquid water changes into a gas.","Plants release water from their leaves into the air.","Water as a gas in the air","Water flows back into rivers, lakes and seas.","Water that falls from clouds to the ground","Water vapor cools and changes into tiny drops."],"ans":2,"pt":1}],"exp":"Water vapor is water as a gas.","kind":"match"},{"n":2,"sec":"A","stem":"precipitation","parts":[{"opts":["Liquid water changes into a gas.","Plants release water from their leaves into the air.","Water as a gas in the air","Water flows back into rivers, lakes and seas.","Water that falls from clouds to the ground","Water vapor cools and changes into tiny drops."],"ans":4,"pt":1}],"exp":"Rain, snow, sleet and hail are all precipitation.","kind":"match"},{"n":3,"sec":"A","stem":"evaporation","parts":[{"opts":["Liquid water changes into a gas.","Plants release water from their leaves into the air.","Water as a gas in the air","Water flows back into rivers, lakes and seas.","Water that falls from clouds to the ground","Water vapor cools and changes into tiny drops."],"ans":0,"pt":1}],"exp":"The heat from the Sun makes water evaporate.","kind":"match"},{"n":4,"sec":"A","stem":"condensation","parts":[{"opts":["Liquid water changes into a gas.","Plants release water from their leaves into the air.","Water as a gas in the air","Water flows back into rivers, lakes and seas.","Water that falls from clouds to the ground","Water vapor cools and changes into tiny drops."],"ans":5,"pt":1}],"exp":"The tiny drops form clouds.","kind":"match"},{"n":5,"sec":"A","stem":"transpiration","parts":[{"opts":["Liquid water changes into a gas.","Plants release water from their leaves into the air.","Water as a gas in the air","Water flows back into rivers, lakes and seas.","Water that falls from clouds to the ground","Water vapor cools and changes into tiny drops."],"ans":1,"pt":1}],"exp":"Plants release some water through their leaves.","kind":"match"},{"n":6,"sec":"A","stem":"collection","parts":[{"opts":["Liquid water changes into a gas.","Plants release water from their leaves into the air.","Water as a gas in the air","Water flows back into rivers, lakes and seas.","Water that falls from clouds to the ground","Water vapor cools and changes into tiny drops."],"ans":3,"pt":1}],"exp":"Then the water cycle starts again.","kind":"match"},{"n":7,"sec":"A","stem":"Snow ___ and becomes rain.","parts":[{"opts":["droplets","freezes","fog","hailstones","ice crystals","melts","plants","thunderclouds"],"ans":5,"pt":1}],"exp":"Solid snow changes into liquid water.","kind":"blank"},{"n":8,"sec":"A","stem":"Liquid water ___ into small ice pellets called sleet.","parts":[{"opts":["droplets","freezes","fog","hailstones","ice crystals","melts","plants","thunderclouds"],"ans":1,"pt":1}],"exp":"Liquid water changes into solid ice.","kind":"blank"},{"n":9,"sec":"A","stem":"Water vapor condenses into tiny water ___.","parts":[{"opts":["droplets","freezes","fog","hailstones","ice crystals","melts","plants","thunderclouds"],"ans":0,"pt":1}],"exp":"Gas changes into liquid.","kind":"blank"},{"n":10,"sec":"A","stem":"Hail forms inside ___.","parts":[{"opts":["droplets","freezes","fog","hailstones","ice crystals","melts","plants","thunderclouds"],"ans":7,"pt":1}],"exp":"Raindrops go up and down in the cloud and freeze.","kind":"blank"},{"n":11,"sec":"A","stem":"Large pieces of hail fall to the ground as ___.","parts":[{"opts":["droplets","freezes","fog","hailstones","ice crystals","melts","plants","thunderclouds"],"ans":3,"pt":1}],"exp":"One piece of hail is a hailstone.","kind":"blank"},{"n":12,"sec":"A","stem":"To make snow, water vapor changes directly into ___.","parts":[{"opts":["droplets","freezes","fog","hailstones","ice crystals","melts","plants","thunderclouds"],"ans":4,"pt":1}],"exp":"Gas changes directly into solid.","kind":"blank"},{"n":13,"sec":"B","stem":"Which one is **not** precipitation?","parts":[{"opts":["rain","dew","hail","snow"],"ans":1,"pt":1}],"exp":"Dew does not fall from the sky.","kind":"mc","row":1},{"n":14,"sec":"B","stem":"Which one is liquid precipitation?","parts":[{"opts":["snow","sleet","hail","rain"],"ans":3,"pt":1}],"exp":"Snow, sleet and hail are solid.","kind":"mc","row":1},{"n":15,"sec":"B","stem":"Why do droplets fall from clouds?","parts":[{"opts":["They become too heavy.","They become too small.","They change into gas.","They stop moving."],"ans":0,"pt":1}],"exp":"The droplets get bigger and heavier, then they fall.","kind":"mc"},{"n":16,"sec":"B","stem":"Which two factors cause different types of precipitation?","parts":[{"opts":["The color and size of the cloud","The time of day and the month","The temperature of the cloud, and of the air below it","The size of the river and the sea"],"ans":2,"pt":1}],"exp":"Temperature helps decide if we get rain, snow or sleet.","kind":"mc"},{"n":17,"sec":"B","stem":"How does snow form?","parts":[{"opts":["Raindrops move up and down in a thundercloud.","Water vapor changes directly into ice crystals.","Dew falls from plants.","Rain changes into water vapor."],"ans":1,"pt":1}],"exp":"This happens when the air is below freezing point.","kind":"mc"},{"n":18,"sec":"B","stem":"What happens when the Sun heats water in a river?","parts":[{"opts":["It changes into hail.","It changes into snow.","It changes into ice.","Some of it changes into water vapor."],"ans":3,"pt":1}],"exp":"This is evaporation.","kind":"mc"},{"n":19,"sec":"B","stem":"What is the correct order?","parts":[{"opts":["evaporation → condensation → precipitation → collection","precipitation → evaporation → collection → condensation","condensation → collection → evaporation → precipitation","collection → precipitation → condensation → evaporation"],"ans":0,"pt":1}],"exp":"Water goes up, makes clouds, falls and collects.","kind":"mc"},{"n":20,"sec":"B","stem":"How does wind help the water cycle?","parts":[{"opts":["It stops evaporation.","It changes rain into snow.","It causes more evaporation.","It keeps water in the river."],"ans":2,"pt":1}],"exp":"Wind also helps move water vapor up into the air.","kind":"mc"},{"n":21,"sec":"B","stem":"Fog is a type of precipitation.","parts":[{"opts":["True","False"],"ans":1,"pt":1}],"exp":"Fog does not fall from the sky.","kind":"tf"},{"n":22,"sec":"B","stem":"Sleet and hail are solid precipitation.","parts":[{"opts":["True","False"],"ans":0,"pt":1}],"exp":"Snow is solid precipitation too.","kind":"tf"},{"n":23,"sec":"B","stem":"Rain may begin as snow high in the sky.","parts":[{"opts":["True","False"],"ans":0,"pt":1}],"exp":"The snow melts before it reaches the ground.","kind":"tf"},{"n":24,"sec":"B","stem":"The water cycle happens only once.","parts":[{"opts":["True","False"],"ans":1,"pt":1}],"exp":"The water cycle repeats again and again.","kind":"tf"},{"n":25,"sec":"C","skill":"Classify","stem":"Put these words in the correct group: *rain, snow, sleet, hail*","appStem":"Is it a liquid or a solid?","kind":"classify","parts":[{"label":"rain","opts":["liquid","solid"],"ans":0,"pt":1},{"label":"snow","opts":["liquid","solid"],"ans":1,"pt":1},{"label":"sleet","opts":["liquid","solid"],"ans":1,"pt":1},{"label":"hail","opts":["liquid","solid"],"ans":1,"pt":1}],"exp":"Rain is liquid. Snow, sleet and hail are solid."},{"n":26,"sec":"C","skill":"Observe","stem":"Pleng is on a winter trip. Raindrops freeze in the air and land as small ice pellets. What does she see?","kind":"mc","row":1,"parts":[{"opts":["fog","rain","sleet","dew"],"ans":2,"pt":1}],"exp":"Sleet is water that freezes into small ice pellets before it hits the ground."},{"n":27,"sec":"C","skill":"Infer","stem":"It is a hot day in Surin. Pamai hears thunder, and big balls of ice hit the roof. What is it? How did it form?","kind":"write","lines":4,"rubric":["It is hail.","Raindrops go up and down in a thundercloud.","They freeze and get bigger."],"parts":[]},{"n":28,"sec":"C","skill":"Use data","stem":"Look at the table. Answer the questions.","kind":"data","table":[["Day","Air temperature, from cloud to ground","Precipitation"],["Monday","−6°C","snow"],["Tuesday","12°C","rain"],["Wednesday","25°C","rain"]],"parts":[{"label":"a) On which day was the air below freezing point?","opts":["Monday","Tuesday","Wednesday"],"ans":0,"pt":1},{"label":"b) On Thursday, the air is 18°C and precipitation falls. There is no thunderstorm. What type is it most likely to be?","opts":["hail","sleet","snow","rain"],"ans":3,"pt":1}],"exp":"Freezing point is 0°C, and −6°C is below it. When the air was warm, rain fell."},{"n":29,"sec":"C","skill":"Experiment","stem":"Plearn puts warm water in a bowl. She covers it with plastic wrap and puts ice on top. Soon, water drops form under the plastic.","kind":"data","parts":[{"label":"a) What is this process called?","opts":["transpiration","condensation","collection","precipitation"],"ans":1,"pt":1},{"label":"b) The drops get heavy and fall. Which part of the water cycle is this like?","opts":["evaporation","transpiration","precipitation","condensation"],"ans":2,"pt":1}],"exp":"Water vapor cools under the ice and condenses. Heavy drops fall, like rain."},{"n":30,"sec":"C","skill":"Explain","stem":"How can water from a lake become rain? Use these words: *water vapor, condense, heavy, fall*","kind":"write","lines":6,"rubric":["Lake water changes into water vapor and rises.","It condenses into droplets.","The droplets become too heavy.","They fall as rain."],"parts":[]}];
+const SEC={A:'Vocabulary',B:'Knowledge',C:'Skills and Ability'},KEY='buddy-sci5-precip-test-v1',app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');
+const fresh=(ids,round)=>({view:'quiz',ids,i:0,a:{},self:{},sec:0,round});
+let S=null,tick=null;
+const save=()=>{try{S?localStorage.setItem(KEY,JSON.stringify(S)):localStorage.removeItem(KEY)}catch(e){}};
+const read=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return s&&Array.isArray(s.ids)?s:null}catch(e){return null}};
+const qn=n=>Q[n-1],A=n=>S.a[n]||(qn(n).kind==='write'?'':[]);
+const done=n=>qn(n).kind==='write'?A(n).trim()!=='':qn(n).parts.every((p,j)=>A(n)[j]!=null);
+const max=q=>q.kind==='write'?q.rubric.length:q.parts.length;
+const got=n=>{const q=qn(n);return q.kind==='write'?(done(n)?(S.self[n]||[]).filter(Boolean).length:0):q.parts.filter((p,j)=>A(n)[j]===p.ans).length};
+const time=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function stopT(){clearInterval(tick);tick=null}
+function startT(){stopT();tick=setInterval(()=>{if(document.hidden)return;S.sec++;const e=document.getElementById('tm');if(e)e.textContent=time(S.sec);if(S.sec%5===0)save()},1000)}
+function home(){stopT();const o=read(),w=o&&o.view==='quiz';
+ app.innerHTML=`<h1>Science Test</h1><p style="font-size:1.2rem">Precipitation and the Water Cycle</p>
+ <div class="card"><table><tr><th>Part</th><th>Questions</th><th>Points</th></tr><tr><td>A. Vocabulary</td><td>1–12</td><td>12</td></tr><tr><td>B. Knowledge</td><td>13–24</td><td>12</td></tr><tr><td>C. Skills and Ability</td><td>25–30</td><td>16</td></tr></table>
+ <p>You have about 45 minutes. You can go back and change your answers. You will see your score at the end.</p></div>
+ <div class="nav">${w?'<button class="main" id="res">Continue my test</button>':''}<button ${w?'':'class="main"'} id="st">${w?'Start again':'Start the test'}</button></div>`;
+ if(w)document.getElementById('res').onclick=()=>{S=o;quiz()};
+ document.getElementById('st').onclick=()=>{S=fresh(Q.map(q=>q.n),0);save();quiz()}}
+function opts(q,j){const p=q.parts[j],v=A(q.n)[j],two=p.opts.every(o=>o.length<16);
+ return `<div class="opts ${two?'two':''}" role="group" aria-label="${esc(p.label||'Answers')}">${p.opts.map((o,k)=>`<button type="button" data-j="${j}" data-k="${k}" aria-pressed="${v===k}">${q.kind==='blank'||q.kind==='tf'?'':`<span>${(q.kind==='match'?'abcdef':'ABCD')[k]}.</span>`}${esc(o)}</button>`).join('')}</div>`}
+const tbl=q=>q.table?`<div class="scroll"><table>${q.table.map((r,i)=>'<tr>'+r.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('')}</table></div>`:'';
+function body(q){
+ if(q.kind==='match')return `<p class="mut">What does this word mean?</p><p class="stem word">${q.stem}</p>${opts(q,0)}`;
+ if(q.kind==='blank'){const v=A(q.n)[0];return `<p class="mut">Choose the correct word.</p><p class="stem">${esc(q.stem).replace('___',`<span class="gap">${v!=null?q.parts[0].opts[v]:'&nbsp;'}</span>`)}</p>${opts(q,0)}`}
+ if(q.kind==='tf')return `<p class="mut">True or false?</p><p class="stem">${md(q.stem)}</p>${opts(q,0)}`;
+ if(q.kind==='classify')return `<p class="stem">${q.appStem}</p>${q.parts.map((p,j)=>`<div class="cls"><strong>${p.label}</strong>${opts(q,j)}</div>`).join('')}`;
+ if(q.kind==='write')return `<p class="stem">${md(q.stem)}</p><textarea id="tx" aria-label="Your answer" placeholder="Write your answer here">${esc(A(q.n))}</textarea>`;
+ return `<p class="stem">${md(q.stem)}</p>${tbl(q)}${q.parts.map((p,j)=>(p.label?`<p class="lab">${p.label}</p>`:'')+opts(q,j)).join('')}`}
+function quiz(top=true){if(!tick)startT();const q=qn(S.ids[S.i]),d=S.ids.filter(done).length,last=S.i===S.ids.length-1;
+ app.innerHTML=`<div class="top"><b>Part ${q.sec}: ${SEC[q.sec]}</b><span class="num mut">${d}/${S.ids.length} answered · <span id="tm">${time(S.sec)}</span></span></div>
+ <div class="prog"><i style="width:${d/S.ids.length*100}%"></i></div>
+ <div class="dots">${S.ids.map((n,i)=>`<button type="button" data-i="${i}" class="${done(n)?'done':''} ${i===S.i?'now':''}" aria-label="Question ${n}${done(n)?', answered':''}">${n}</button>`).join('')}</div>
+ <div class="card"><p class="mut" style="margin:0">Question ${q.n}${q.skill?' · '+q.skill:''} · ${max(q)} point${max(q)>1?'s':''}</p>${body(q)}</div>
+ <div class="nav"><button id="bk" ${S.i?'':'disabled'}>Back</button><button class="main" id="nx">${last?'Finish':'Next'}</button></div><div id="warn" aria-live="polite"></div>`;
+ if(top)scrollTo(0,0);
+ app.querySelectorAll('.dots button').forEach(b=>b.onclick=()=>{S.i=+b.dataset.i;save();quiz()});
+ app.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const v=[...A(q.n)],j=+b.dataset.j,k=+b.dataset.k;v[j]=k;S.a[q.n]=v;save();quiz(false);app.querySelector(`.opts [data-j="${j}"][data-k="${k}"]`).focus({preventScroll:true})});
+ const tx=document.getElementById('tx');if(tx)tx.oninput=()=>{S.a[q.n]=tx.value;save()};
+ document.getElementById('bk').onclick=()=>{S.i--;save();quiz()};
+ document.getElementById('nx').onclick=()=>{if(!last){S.i++;save();return quiz()}
+  const m=S.ids.filter(n=>!done(n));if(!m.length)return fin();
+  document.getElementById('warn').innerHTML=`<div class="card" style="margin-top:14px"><p>Questions without an answer: <strong>${m.join(', ')}</strong></p><div class="nav"><button id="go1" class="main">Go to question ${m[0]}</button><button id="go2">Finish now</button></div></div>`;
+  document.getElementById('go1').onclick=()=>{S.i=S.ids.indexOf(m[0]);quiz()};document.getElementById('go2').onclick=fin;document.getElementById('go1').focus()}}
+function fin(){stopT();S.view='done';save();result()}
+const pick=(q,j)=>{const v=A(q.n)[j];return v==null?'(no answer)':q.parts[j].opts[v]};
+function result(){
+ const sum=f=>S.ids.filter(f).reduce((a,n)=>[a[0]+got(n),a[1]+max(qn(n))],[0,0]),wr=S.ids.filter(n=>qn(n).kind==='write');
+ const head=()=>{const[g,m]=sum(()=>true),p=g/m;return `<p class="score num">${g}<span class="mut" style="font-size:.5em"> / ${m}</span></p><p>${p>=.8?'Excellent work!':p>=.6?'Good work! Review the answers below.':'Good try! Read the answers below, then try again.'}</p><table><tr><th>Part</th><th>Your points</th></tr>${'ABC'.split('').map(s=>{const[a,b]=sum(n=>qn(n).sec===s);return b?`<tr><td>${s}. ${SEC[s]}</td><td class="num">${a} / ${b}</td></tr>`:''}).join('')}</table><p class="mut num">Time: ${time(S.sec)}</p>`};
+ const bad=()=>S.ids.filter(n=>got(n)<max(qn(n)));
+ app.innerHTML=`<h1>${S.round?'Your new score':'Your score'}</h1><div class="card" id="hd"></div>
+ ${wr.length?`<h2>Check your writing</h2><p>Read your answer. Tick each idea that you wrote. Your score will go up. Ask your teacher to check it too.</p>${wr.map(n=>{const q=qn(n);return `<div class="rev"><p><strong>Question ${n}.</strong> ${md(q.stem)}</p><p class="ans">${esc(A(n))||'(no answer)'}</p>${q.rubric.map((r,i)=>`<label class="chk"><input type="checkbox" data-n="${n}" data-r="${i}" ${(S.self[n]||[])[i]?'checked':''} ${done(n)?'':'disabled'}><span>${r}</span></label>`).join('')}</div>`}).join('')}`:''}
+ <div class="nav"><button class="main" id="fix"></button><button id="all">Take the whole test again</button></div>
+ <h2>All answers</h2>${S.ids.filter(n=>qn(n).kind!=='write').map(n=>{const q=qn(n),ok=got(n)===max(q);return `<div class="rev ${ok?'r1':'r0'}"><p><strong>${n}.</strong> ${q.kind==='classify'?q.appStem:md(q.stem).replace('___','_____')}</p>${tbl(q)}${q.parts.map((p,j)=>{const g=A(n)[j]===p.ans;return `<p>${p.label?esc(p.label)+(q.kind==='classify'?': ':'<br>'):''}<span class="${g?'g':'b'}">${g?'✓':'✗'} ${esc(pick(q,j))}</span>${g?'':`<br>Answer: <strong>${esc(p.opts[p.ans])}</strong>`}</p>`}).join('')}<p class="mut">${q.exp}</p></div>`}).join('')}`;
+ const upd=()=>{document.getElementById('hd').innerHTML=head();const b=bad().length,f=document.getElementById('fix');f.style.display=b?'':'none';f.textContent=`Try my ${b} missed question${b>1?'s':''} again`};upd();scrollTo(0,0);
+ app.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{const n=c.dataset.n,v=S.self[n]||(S.self[n]=[]);v[+c.dataset.r]=c.checked;save();upd()});
+ document.getElementById('fix').onclick=()=>{S=fresh(bad(),S.round+1);save();quiz()};
+ document.getElementById('all').onclick=()=>{S=fresh(Q.map(q=>q.n),0);save();quiz()}}
+const o=read();if(o&&o.view==='done'){S=o;result()}else home();
+</script>
+</body>
+</html>
